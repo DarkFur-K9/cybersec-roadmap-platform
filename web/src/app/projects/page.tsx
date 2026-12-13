@@ -7,8 +7,8 @@ export default function ProjectsPage() {
       <p className="text-sm text-[#94A3B8]">Hands-on architecture and engineering projects tied to completed concepts.</p>
       <div className="space-y-3">
         {TOPICS.flatMap((t) =>
-          t.projects.map((p) => (
-            <div key={p} className="rounded-lg border border-[#263248] bg-[#131A26] p-4">
+          t.practicalProjects.map((p) => (
+            <div key={`${t.id}-${p}`} className="rounded-lg border border-[#263248] bg-[#131A26] p-4">
               <div className="text-xs text-[#38BDF8]">{t.title} ({t.level})</div>
               <div className="text-sm font-semibold mt-1">{p}</div>
             </div>

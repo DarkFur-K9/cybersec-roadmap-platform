@@ -13,6 +13,27 @@ export interface Branch {
   slug: string;
   title: string;
   description: string;
+  subbranches: string[];
+}
+
+export interface ResourceLink {
+  title: string;
+  url: string;
+  type: 'docs' | 'course' | 'paper' | 'lab' | 'book';
+}
+
+export interface ToolEntry {
+  name: string;
+  category: string;
+  installHint: string;
+  usageUrl: string;
+}
+
+export interface AssessmentQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
 }
 
 export interface Topic {
@@ -22,14 +43,30 @@ export interface Topic {
   slug: string;
   title: string;
   level: MasteryLevel;
+  definition: string;
+  learningObjectives: string[];
+  prerequisites: string[];
+  prerequisiteRationale: string;
+  relatedTopics: string[];
+  mathPrerequisites: string[];
+  programmingPrerequisites: string[];
   architectureSummary: string;
-  prerequisites: string[]; // topic IDs
-  tools: string[];
-  exercises: string[];
-  projects: string[];
-  certifications: string[];
+  internalWorkingPrinciples: string;
+  detailedExplanation: string;
+  tools: ToolEntry[];
+  freeResources: ResourceLink[];
+  paidResources: ResourceLink[];
+  guidedExercises: string[];
+  independentExercises: string[];
+  advancedChallenges: string[];
+  practicalProjects: string[];
   aiCapabilities: string;
   aiLimitations: string;
+  certifications: string[];
+  assessmentQuestions: AssessmentQuestion[];
+  masteryCriteria: string;
+  advancedTopics: string[];
+  researchOpportunities: string[];
   isAiRelated: boolean;
   isDefenceRelated: boolean;
 }
@@ -37,8 +74,10 @@ export interface Topic {
 export interface GraphNodeData {
   id: string;
   label: string;
-  nodeType: 'root' | 'branch' | 'topic';
+  nodeType: 'root' | 'branch' | 'subbranch' | 'topic';
   branchCode?: string;
+  subbranchTitle?: string;
+  slug?: string;
   level?: MasteryLevel;
   status: TopicStatus;
   viewTags: string[];
@@ -48,5 +87,5 @@ export interface GraphEdgeData {
   id: string;
   source: string;
   target: string;
-  edgeType: 'parent_child' | 'prerequisite' | 'cross_branch';
+  edgeType: 'belongs_to' | 'subbranch_of' | 'requires' | 'related_to';
 }

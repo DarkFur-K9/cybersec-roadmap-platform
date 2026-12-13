@@ -2,14 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { buildKnowledgeGraph } from '@/lib/graph-engine';
 import { TopicStatus } from '@/lib/types';
 
-// In-memory store for local dev; backed by PostgreSQL in production (db/schema.sql)
 const defaultProgress: Record<string, TopicStatus> = {
-  'A-os-internals': 'completed',
-  'A-tcp-ip': 'learning',
+  'A-comp-arch': 'completed',
+  'A-tcp-ip': 'completed',
+  'A-os-internals': 'learning',
 };
 
 export async function GET(req: NextRequest) {
   const view = req.nextUrl.searchParams.get('view') || 'complete';
-  const graph = buildKnowledgeGraph(defaultProgress, view);
+  const search = req.nextUrl.searchParams.get('search') || '';
+  const level = req.nextUrl.searchParams.get('level') || 'all';
+  const graph = buildKnowledgeGraph(defaultProgress, view, search, level);
   return NextResponse.json(graph);
 }
