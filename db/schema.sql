@@ -101,16 +101,60 @@ CREATE TABLE IF NOT EXISTS certifications (
   name TEXT NOT NULL,
   provider TEXT NOT NULL,
   level_id INT REFERENCES learning_levels(id),
-  official_url TEXT
+  official_url TEXT,
+  exam_objectives_url TEXT,
+  prerequisites TEXT,
+  approx_cost TEXT,
+  validity_period TEXT,
+  last_verified DATE
 );
 
 CREATE TABLE IF NOT EXISTS resources (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  topic_id UUID REFERENCES topics(id) ON DELETE SET NULL,
   title TEXT NOT NULL,
-  url TEXT NOT NULL,
-  resource_type TEXT NOT NULL CHECK (resource_type IN ('docs', 'course', 'paper', 'lab', 'video', 'book')),
-  is_free BOOLEAN NOT NULL DEFAULT true
+  url TEXT UNIQUE NOT NULL,
+  provider TEXT NOT NULL,
+  resource_type TEXT NOT NULL CHECK (resource_type IN (
+    'video', 'course', 'docs', 'book', 'lab', 'paper', 'tool', 'assessment', 'project', 'certification'
+  )),
+  difficulty TEXT NOT NULL CHECK (difficulty IN (
+    'Beginner', 'Intermediate', 'Advanced', 'Expert', 'Research'
+  )),
+  cost_category TEXT NOT NULL CHECK (cost_category IN (
+    'free', 'free_registration', 'free_paid_certificate', 'freemium', 'paid', 'institutional'
+  )),
+  approx_cost TEXT,
+  language TEXT NOT NULL DEFAULT 'English',
+  description TEXT NOT NULL,
+  prerequisites TEXT,
+  learning_outcomes TEXT[] NOT NULL DEFAULT '{}',
+  relevance TEXT,
+  study_order INT NOT NULL DEFAULT 1,
+  has_practical_exercises BOOLEAN NOT NULL DEFAULT false,
+  verification_status TEXT NOT NULL DEFAULT 'verified_well_known' CHECK (
+    verification_status IN ('verified_live', 'verified_well_known', 'needs_check', 'unavailable')
+  ),
+  last_verified DATE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Many-to-many mapping between resources and topics
+CREATE TABLE IF NOT EXISTS resource_topics (
+  resource_id UUID NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
+  topic_id UUID NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
+  PRIMARY KEY (resource_id, topic_id)
+);
+
+-- Per-user resource tracking, bookmarks, and personal notes
+CREATE TABLE IF NOT EXISTS user_resource_progress (
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  resource_id UUID NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'not_started' CHECK (status IN ('not_started', 'learning', 'completed')),
+  is_bookmarked BOOLEAN NOT NULL DEFAULT false,
+  notes TEXT,
+  last_accessed_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, resource_id)
 );
 
 CREATE TABLE IF NOT EXISTS exercises (

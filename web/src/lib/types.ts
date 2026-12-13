@@ -22,6 +22,102 @@ export interface ResourceLink {
   type: 'docs' | 'course' | 'paper' | 'lab' | 'book';
 }
 
+export type ResourceCategory =
+  | 'video'
+  | 'course'
+  | 'docs'
+  | 'book'
+  | 'lab'
+  | 'paper'
+  | 'tool'
+  | 'assessment'
+  | 'project'
+  | 'certification';
+
+export type ResourceDifficulty =
+  | 'Beginner'
+  | 'Intermediate'
+  | 'Advanced'
+  | 'Expert'
+  | 'Research';
+
+export type ResourceCostCategory =
+  | 'free'
+  | 'free_registration'
+  | 'free_paid_certificate'
+  | 'freemium'
+  | 'paid'
+  | 'institutional';
+
+export type ResourceVerificationStatus =
+  | 'verified_live'
+  | 'verified_reference'
+  | 'needs_check'
+  | 'unavailable';
+
+export interface LearningResource {
+  id: string;
+  topicIds: string[];
+  branchCodes: string[];
+  title: string;
+  url: string;
+  provider: string;
+  category: ResourceCategory;
+  difficulty: ResourceDifficulty;
+  costCategory: ResourceCostCategory;
+  approxCost?: string;
+  language: string;
+  description: string;
+  prerequisites: string;
+  learningOutcomes: string[];
+  relevance: string;
+  studyOrder: number;
+  hasPracticalExercises: boolean;
+  verificationStatus: ResourceVerificationStatus;
+  lastVerified: string;
+  accountRequired?: boolean;
+}
+
+export interface UserResourceProgress {
+  status: 'not_started' | 'learning' | 'completed';
+  bookmarked: boolean;
+  notes: string;
+  lastAccessedAt?: string;
+}
+
+export interface CertificationInfo {
+  code: string;
+  name: string;
+  provider: string;
+  level: MasteryLevel;
+  branchCodes: string[];
+  officialUrl: string;
+  objectivesUrl?: string;
+  prerequisites: string;
+  costNote: string;
+  validity: string;
+  lastVerified: string;
+}
+
+export interface ResourceCoverageStats {
+  totalTopics: number;
+  topicsWithAnyResource: number;
+  topicsWithVideo: number;
+  topicsWithCourse: number;
+  topicsWithDocs: number;
+  topicsWithBook: number;
+  topicsWithLab: number;
+  topicsWithPaper: number;
+  topicsWithTool: number;
+  topicsWithAssessment: number;
+  topicsWithProject: number;
+  topicsWithCertification: number;
+  topicsFullyCovered: number;
+  topicsNeedingResearch: number;
+  totalResources: number;
+  uniqueUrls: number;
+}
+
 export interface ToolEntry {
   name: string;
   category: string;
