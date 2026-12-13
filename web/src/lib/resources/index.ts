@@ -8,12 +8,14 @@ import {
 } from '../types';
 import { RESOURCES_APPLIED } from './catalog-applied';
 import { RESOURCES_CORE } from './catalog-core';
+import { RESOURCES_EXPANSION } from './catalog-expansion';
 import { RESOURCES_SPECIALIZED } from './catalog-specialized';
 
 export const LEARNING_RESOURCES: LearningResource[] = [
   ...RESOURCES_CORE,
   ...RESOURCES_APPLIED,
   ...RESOURCES_SPECIALIZED,
+  ...RESOURCES_EXPANSION,
 ];
 
 export const CERTIFICATIONS_CATALOG: CertificationInfo[] = [
